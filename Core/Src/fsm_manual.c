@@ -5,16 +5,24 @@
 #include "button.h"
 #include "software_timer.h"
 
+static void manual_enter_setting(void) {
+	status = STATUS_SET_RED;
+	temp_time = red_time;
+	turnOffAllTrafficLights();
+	toggleRed();
+	setTimer(1, 250);
+	lcd_update_setting(STATUS_SET_RED, temp_time);
+}
+
+static unsigned char is_manual_return_auto_pressed(void) {
+	return (unsigned char)(isButtonPressed(3) | isButtonPressed(4));
+}
+
 void fsm_manual(void) {
 	switch (status) {
 	case STATUS_MAN_RED_GREEN:
 		if (isButtonPressed(0)) {
-			status = STATUS_SET_RED;
-			temp_time = red_time;
-			turnOffAllTrafficLights();
-			toggleRed();
-			setTimer(1, 250);
-			lcd_update_setting(STATUS_SET_RED, temp_time);
+			manual_enter_setting();
 			break;
 		}
 		if (isButtonPressed(1)) {
@@ -29,7 +37,7 @@ void fsm_manual(void) {
 			lcd_update_manual(4);
 			break;
 		}
-		if (isButtonPressed(3)) {
+		if (is_manual_return_auto_pressed()) {
 			fsm_automatic_init();
 			break;
 		}
@@ -37,12 +45,7 @@ void fsm_manual(void) {
 
 	case STATUS_MAN_RED_YELLOW:
 		if (isButtonPressed(0)) {
-			status = STATUS_SET_RED;
-			temp_time = red_time;
-			turnOffAllTrafficLights();
-			toggleRed();
-			setTimer(1, 250);
-			lcd_update_setting(STATUS_SET_RED, temp_time);
+			manual_enter_setting();
 			break;
 		}
 		if (isButtonPressed(1)) {
@@ -57,7 +60,7 @@ void fsm_manual(void) {
 			lcd_update_manual(1);
 			break;
 		}
-		if (isButtonPressed(3)) {
+		if (is_manual_return_auto_pressed()) {
 			fsm_automatic_init();
 			break;
 		}
@@ -65,12 +68,7 @@ void fsm_manual(void) {
 
 	case STATUS_MAN_GREEN_RED:
 		if (isButtonPressed(0)) {
-			status = STATUS_SET_RED;
-			temp_time = red_time;
-			turnOffAllTrafficLights();
-			toggleRed();
-			setTimer(1, 250);
-			lcd_update_setting(STATUS_SET_RED, temp_time);
+			manual_enter_setting();
 			break;
 		}
 		if (isButtonPressed(1)) {
@@ -85,7 +83,7 @@ void fsm_manual(void) {
 			lcd_update_manual(2);
 			break;
 		}
-		if (isButtonPressed(3)) {
+		if (is_manual_return_auto_pressed()) {
 			fsm_automatic_init();
 			break;
 		}
@@ -93,12 +91,7 @@ void fsm_manual(void) {
 
 	case STATUS_MAN_YELLOW_RED:
 		if (isButtonPressed(0)) {
-			status = STATUS_SET_RED;
-			temp_time = red_time;
-			turnOffAllTrafficLights();
-			toggleRed();
-			setTimer(1, 250);
-			lcd_update_setting(STATUS_SET_RED, temp_time);
+			manual_enter_setting();
 			break;
 		}
 		if (isButtonPressed(1)) {
@@ -113,7 +106,7 @@ void fsm_manual(void) {
 			lcd_update_manual(3);
 			break;
 		}
-		if (isButtonPressed(3)) {
+		if (is_manual_return_auto_pressed()) {
 			fsm_automatic_init();
 			break;
 		}

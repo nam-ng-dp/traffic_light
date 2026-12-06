@@ -90,7 +90,10 @@ void lcd_init(void) {
 	lcd_i2c_addr = 0;
 
 #ifndef UNIT_TEST
-	static const uint8_t candidates[4] = { 0x27u, 0x3Fu, 0x3Eu, 0x20u };
+	static const uint8_t candidates[] = {
+		0x21u, 0x27u, 0x20u, 0x22u, 0x23u, 0x24u, 0x25u, 0x26u,
+		0x3Fu, 0x3Eu, 0x39u, 0x3Au, 0x3Bu, 0x3Cu, 0x3Du
+	};
 	for (size_t i = 0; i < sizeof(candidates); i++) {
 		uint16_t addr8 = (uint16_t)(candidates[i] << 1);
 		if (HAL_I2C_IsDeviceReady(&hi2c1, addr8, 1, 5) == HAL_OK) {

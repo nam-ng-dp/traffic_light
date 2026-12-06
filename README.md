@@ -24,7 +24,7 @@ STM32CubeIDE project for the **STM32F103RB** (`NUCLEO-F103RB`), implementing a 2
 | **Button 2** (`index 1`) | `PA9` / D8 | — | Next manual phase (`1 -> 2 -> 3 -> 4 -> 1`) | Increment `temp_time` (`1..99`, wraps `99 -> 1`) |
 | **Button 3** (`index 2`) | `PC7` / D9 | — | Previous manual phase (`1 -> 4 -> 3 -> 2 -> 1`) | Decrement `temp_time` (`1..99`, wraps `1 -> 99`) |
 | **Button 4** (`index 3`) | `PB6` / D10 | — | Return directly to **Automatic Mode** | Save `temp_time` to active color duration (`red_time` / `amber_time` / `green_time`) |
-| **USER** (`index 4`) | `PC13` | — | — | Save `temp_time` to active color duration (alias for Button 4) |
+| **USER** (`index 4`) | `PC13` | — | Return directly to **Automatic Mode** (alias for Button 4) | Save `temp_time` to active color duration (alias for Button 4) |
 
 Note: `red_time`, `amber_time`, and `green_time` are stored and applied independently without enforcing `red_time == amber_time + green_time`.
 
