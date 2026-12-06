@@ -166,10 +166,14 @@ void lcd_print_int(int num) {
 	lcd_print_str(tmp);
 }
 
-void lcd_show_boot_msg(void) {
-	lcd_set_line(0, "XNUCLEO-F103RB  ");
-	lcd_set_line(1, "TRAFFIC LIGHT   ");
+void lcd_show_notice(const char *line0, const char *line1) {
+	lcd_set_line(0, line0);
+	lcd_set_line(1, line1);
 	boot_msg_active = 1;
+}
+
+void lcd_show_boot_msg(void) {
+	lcd_show_notice("XNUCLEO-F103RB  ", "TRAFFIC LIGHT   ");
 }
 
 void lcd_clear_boot_msg(void) {
@@ -191,9 +195,7 @@ void lcd_update_auto(int count1, int count2) {
 }
 
 void lcd_update_manual(int phase_id) {
-	if (boot_msg_active) {
-		return;
-	}
+	boot_msg_active = 0;
 	int p = phase_id;
 	if (p >= STATUS_MAN_RED_GREEN && p <= STATUS_MAN_YELLOW_RED) {
 		p -= (STATUS_MAN_RED_GREEN - 1);
@@ -224,9 +226,7 @@ void lcd_update_manual(int phase_id) {
 }
 
 void lcd_update_setting(int color_mode, int val) {
-	if (boot_msg_active) {
-		return;
-	}
+	boot_msg_active = 0;
 	const char *mode_str = "MODE";
 	if (color_mode == STATUS_SET_RED || color_mode == TRAFFIC_RED) {
 		mode_str = "RED";

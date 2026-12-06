@@ -13,6 +13,7 @@ void lcd_update_auto(int count1, int count2);
 void lcd_update_manual(int phase_id);
 void lcd_update_setting(int color_mode, int val);
 void lcd_show_boot_msg(void);
+void lcd_show_notice(const char *line0, const char *line1);
 void lcd_clear_boot_msg(void);
 void lcd_update(void);
 const char* lcd_get_line(int row);

@@ -103,3 +103,12 @@ void toggleAmber(void) {
 void toggleGreen(void) {
 	traffic_toggle_color(TRAFFIC_GREEN);
 }
+
+void led_alert_set(uint8_t on) {
+#ifndef UNIT_TEST
+	HAL_GPIO_WritePin(LED_PC9_GPIO_Port, LED_PC9_Pin,
+	                  on ? GPIO_PIN_SET : GPIO_PIN_RESET);
+#else
+	(void)on;
+#endif
+}

@@ -1,17 +1,12 @@
 #include "fsm_manual.h"
 #include "fsm_automatic.h"
+#include "fsm_tuning.h"
 #include "traffic_light.h"
 #include "lcd.h"
 #include "button.h"
-#include "software_timer.h"
 
 static void manual_enter_setting(void) {
-	status = STATUS_SET_RED;
-	temp_time = red_time;
-	turnOffAllTrafficLights();
-	toggleRed();
-	setTimer(1, 250);
-	lcd_update_setting(STATUS_SET_RED, temp_time);
+	fsm_tuning_init();
 }
 
 static unsigned char is_manual_return_auto_pressed(void) {

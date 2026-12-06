@@ -30,7 +30,7 @@
 #include "lcd.h"
 #include "fsm_automatic.h"
 #include "fsm_manual.h"
-#include "fsm_setting.h"
+#include "fsm_tuning.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -116,7 +116,7 @@ int main(void) {
 	SCH_Add_Task(button_reading, 0, 10);
 	SCH_Add_Task(fsm_automatic, 0, 10);
 	SCH_Add_Task(fsm_manual, 0, 10);
-	SCH_Add_Task(fsm_setting, 0, 10);
+	SCH_Add_Task(fsm_tuning, 0, 10);
 	SCH_Add_Task(dht20_read, 50, 50);
 	SCH_Add_Task(lcd_update, 100, 100);
 	SCH_Add_Task(lcd_clear_boot_msg, 1500, 0); // One-shot task (Period = 0)
